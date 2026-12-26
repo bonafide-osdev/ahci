@@ -189,6 +189,10 @@ static bool start_disk(struct port *p){
 
 // What has to be done now and then
 static void look_after(struct port *p){
+	if(!has_device(p)){ // (not every controller has an interrupt for that)
+		p->needs_reset = true;
+		return;
+	}
 	requests_finished(p); // (in case there wasn't an interrupt)
 	requests_check_time(p);
 	if(p->parked != 0 && !p->needs_reset){
