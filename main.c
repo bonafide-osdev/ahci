@@ -157,11 +157,11 @@ static void got_info(const devmgr_device_get_info *ddgi){
 			break;
 		case devmgr_cust:
 			c->base = value & ~0xFu;
-			asked = devmgr_dev_get_info(c->device, devmgr_irq, 0);
+			asked = devmgr_dev_get_info(c->device, devmgr_irq, DEVMGR_IRQ_MESSAGE);
 			break;
 		case devmgr_irq:
 			c->irq = value;
-			if(c->base == 0 || (value == 0 || value > 15)){
+			if(c->base == 0 || value == 0){
 				printf("AHCI: controller %u isn't set up (registers at 0x%x, IRQ %u)\n",
 					(unsigned)c->number, (unsigned)c->base, (unsigned)value);
 			}else{
