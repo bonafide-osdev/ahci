@@ -6,6 +6,7 @@
 #include "stdio.h"
 #include "sys/os.h"
 #include "extra/threads.h"
+#include "devmgr/devmgr.h"
 
 #include "ahci.h"
 
@@ -92,6 +93,7 @@ bool controller_start(struct controller *c){
 		printf("AHCI: FAILURE resetting controller %u\n", (unsigned)c->number);
 		return false;
 	}
+	devmgr_dev_was_reset(c->device);
 	const u32 cap = host_get(c, HOST_CAP), version = host_get(c, HOST_VERSION), ports = host_get(c, HOST_PORTS);
 	c->slots = (CAP_SLOTS(cap) < SLOTS) ? CAP_SLOTS(cap) : SLOTS;
 	for(u32 i = 0; i < 32; i++){

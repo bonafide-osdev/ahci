@@ -86,6 +86,11 @@ bool devmgr_driv_find_class(const char *bus, u32 sort, u32 mask){
 	return true;
 }
 
+bool devmgr_dev_was_reset(u32 dev){
+	pretend_check("the device that was reset", dev == 7);
+	return true;
+}
+
 bool devmgr_dev_get_info(u32 dev, devmgr_info_type dit, u32 extra){
 	devmgr_device_get_info info = { .header = { .type = DEVMGR_DEVICE_GET_INFO }, .Did = dev, .dit = dit };
 	pretend_check("BAR 5", dit != devmgr_cust || extra == 0x24);
