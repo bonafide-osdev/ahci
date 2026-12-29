@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-FileCopyrightText: 2026 Scott Parlane
+# SPDX-License-Identifier: GPL-3.0-only
 # go.sh INCLUDE WORK [SEED [SECONDS]]: build the test, and run it. It's for Linux. INCLUDE is lib's
 # include directory, and WORK is where to put the program
 set -eu

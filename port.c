@@ -1,7 +1,7 @@
 //              ---- port.c ----
 // this source code (making up part of the ahci driver)
-// is copyright 2008 ScottNZ LTD, ALL RIGHTS RESERVED
-// this code is covered by the BGL (BFOS Global License)
+// is copyright 2026 Scott Parlane
+// SPDX-License-Identifier: GPL-3.0-only
 
 // A port, and whether it has a disk. While it does, a thread looks after it: it starts it, resets it when
 // something goes wrong, and does what has to be done now and then

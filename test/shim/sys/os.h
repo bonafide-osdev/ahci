@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Scott Parlane
+// SPDX-License-Identifier: GPL-3.0-only
+
 #include "sys/cap.h"
 void *palloc(pointer address, size_t size);
 bool cap_destroy(cap_id cap);

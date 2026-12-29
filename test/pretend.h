@@ -1,7 +1,7 @@
 //              ---- pretend.h ----
 // this source code (making up part of the ahci driver)
-// is copyright 2008 ScottNZ LTD, ALL RIGHTS RESERVED
-// this code is covered by the BGL (BFOS Global License)
+// is copyright 2026 Scott Parlane
+// SPDX-License-Identifier: GPL-3.0-only
 
 // A pretend controller, with disks that go wrong, and are pulled out: qemu's can't be
 

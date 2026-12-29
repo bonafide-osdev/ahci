@@ -1,7 +1,7 @@
 //              ---- registers.h ----
 // this source code (making up part of the ahci driver)
-// is copyright 2008 ScottNZ LTD, ALL RIGHTS RESERVED
-// this code is covered by the BGL (BFOS Global License)
+// is copyright 2026 Scott Parlane
+// SPDX-License-Identifier: GPL-3.0-only
 
 // What the controller has, and what it finds in memory. (The names in brackets are those in the
 // AHCI specification, version 1.3.1: chapter 3 has the registers, and 4 the memory)

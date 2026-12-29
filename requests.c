@@ -1,7 +1,7 @@
 //              ---- requests.c ----
 // this source code (making up part of the ahci driver)
-// is copyright 2008 ScottNZ LTD, ALL RIGHTS RESERVED
-// this code is covered by the BGL (BFOS Global License)
+// is copyright 2026 Scott Parlane
+// SPDX-License-Identifier: GPL-3.0-only
 
 // What a port's disk has to do. Each request has a slot, which the controller does by itself. When there
 // are none left, they wait for one
