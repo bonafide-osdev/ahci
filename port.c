@@ -66,7 +66,8 @@ bool port_stop(const struct port *p){
 }
 
 static bool has_device(const struct port *p){
-	return LINK_DEVICE(port_get(p, PORT_LINK)) != DEVICE_NONE;
+	const u32 device = LINK_DEVICE(port_get(p, PORT_LINK));
+	return device != DEVICE_NONE && device != DEVICE_OFF;
 }
 
 // Give it its memory. Once it has some it keeps that, for the next disk

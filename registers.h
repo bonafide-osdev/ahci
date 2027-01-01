@@ -65,6 +65,7 @@
 #define SIGNATURE_CD 0xEB140101 // (or anything else that uses packets)
 #define PORT_LINK 0x28 // (SSTS)
 #define LINK_DEVICE(link) ((link) & 0xF) // (DET)
+#define DEVICE_OFF 4 // the port's turned off: the BIOS does that to those that nothing's connected to
 #define DEVICE_NONE 0
 #define DEVICE_READY 3
 #define PORT_LINK_CONTROL 0x2C // (SCTL)
