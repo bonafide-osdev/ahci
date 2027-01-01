@@ -1,6 +1,6 @@
 //              ---- ahci.h ----
 // this source code (making up part of the ahci driver)
-// is copyright 2026 Scott Parlane
+// is copyright 2026-2027 Scott Parlane
 // SPDX-License-Identifier: GPL-3.0-only
 
 #ifndef ahci_h
@@ -91,6 +91,7 @@ struct port {
 
 	bool only_own; // the disk isn't ready for anyone else's
 	bool needs_reset;
+	const char *problem; // the last thing that went wrong when it was started
 	int resets; // how many there have been since something worked
 	bool own_done, own_worked;
 

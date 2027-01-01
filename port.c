@@ -1,6 +1,6 @@
 //              ---- port.c ----
 // this source code (making up part of the ahci driver)
-// is copyright 2026 Scott Parlane
+// is copyright 2026-2027 Scott Parlane
 // SPDX-License-Identifier: GPL-3.0-only
 
 // A port, and whether it has a disk. While it does, a thread looks after it: it starts it, resets it when
@@ -101,6 +101,7 @@ static bool reset_link(struct port *p){
 	u64 start = now();
 	while(LINK_DEVICE(port_get(p, PORT_LINK)) != DEVICE_READY){
 		if(now() - start > SECOND){
+			p->problem = "there's no link to it";
 			return false;
 		}
 		nap(p, 10);
@@ -109,6 +110,7 @@ static bool reset_link(struct port *p){
 	start = now();
 	while(port_get(p, PORT_STATUS) & (STATUS_BUSY | STATUS_DATA)){ // (it could have to spin up)
 		if(!has_device(p) || now() - start > 30 * SECOND){
+			p->problem = "it's always busy";
 			return false;
 		}
 		nap(p, 10);
@@ -173,6 +175,7 @@ static bool start_disk(struct port *p){
 	port_set(p, PORT_CONTROL, port_get(p, PORT_CONTROL) | PORT_GO);
 	struct identity disk;
 	if(!disk_identify(p, (signature == SIGNATURE_CD) ? device_cd : device_disk, &disk)){
+		p->problem = "it doesn't say what it is";
 		return false;
 	}
 	if(p->disk.type != device_none && !is_same(&p->disk, &disk)){
@@ -223,6 +226,11 @@ static void thread(void *param){
 		nap(p, TICK);
 	}
 	const bool broken = has_device(p);
+	if(broken && p->problem != NULL){
+		printf("AHCI: port %u: %s (link 0x%x, status 0x%x, signature 0x%x, control 0x%x)\n", (unsigned)p->number, p->problem,
+			(unsigned)port_get(p, PORT_LINK), (unsigned)port_get(p, PORT_STATUS), (unsigned)port_get(p, PORT_SIGNATURE),
+			(unsigned)port_get(p, PORT_CONTROL));
+	}
 	printf("AHCI: port %u %s\n", (unsigned)p->number, broken ? "has something that doesn't work" : "has nothing on it now");
 	port_stop(p);
 	lose_disk(p);
